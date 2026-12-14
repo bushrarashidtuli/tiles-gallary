@@ -1,7 +1,7 @@
 
 async function getTiles() {
   try {
-    const response = await fetch("`${process.env.NEXT_PUBLIC_API_URL}/tiles`", {
+    const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/tiles`, {
       cache: "no-store",
     });
 
