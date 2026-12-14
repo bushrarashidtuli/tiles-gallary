@@ -1,0 +1,95 @@
+
+{
+  "tiles": [
+    {
+      "id": "tile_001",
+      "title": "Azure Serenity",
+      "description": "Elegant blue ceramic tile with a smooth, glossy finish.",
+      "image": "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=900",
+      "category": "ceramic",
+      "price": 45.99,
+      "currency": "USD",
+      "dimensions": "60x60 cm",
+      "material": "Ceramic",
+      "inStock": true,
+      "creator": "Tile Studio",
+      "style": "Modern",
+      "tags": ["Minimalist", "Blue", "Modern"]
+    },
+    {
+      "id": "tile_002",
+      "title": "Marble Elegance",
+      "description": "Luxury marble-inspired tile with natural stone patterns.",
+      "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=900",
+      "category": "marble",
+      "price": 59.99,
+      "currency": "USD",
+      "dimensions": "80x80 cm",
+      "material": "Porcelain",
+      "inStock": true,
+      "creator": "Marble House",
+      "style": "Luxury",
+      "tags": ["Marble", "Luxury", "White"]
+    },
+    {
+      "id": "tile_003",
+      "title": "Earthy Terracotta",
+      "description": "Warm terracotta finish inspired by natural earth tones.",
+      "image": "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=900",
+      "category": "terracotta",
+      "price": 39.99,
+      "currency": "USD",
+      "dimensions": "30x30 cm",
+      "material": "Clay",
+      "inStock": true,
+      "creator": "Earth Design",
+      "style": "Rustic",
+      "tags": ["Terracotta", "Earthy", "Natural"]
+    },
+    {
+      "id": "tile_004",
+      "title": "Geometric Harmony",
+      "description": "Contemporary geometric patterns for creative interiors.",
+      "image": "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=900",
+      "category": "patterned",
+      "price": 52.99,
+      "currency": "USD",
+      "dimensions": "60x60 cm",
+      "material": "Porcelain",
+      "inStock": true,
+      "creator": "Modern Tiles",
+      "style": "Contemporary",
+      "tags": ["Geometric", "Pattern", "Modern"]
+    },
+    {
+      "id": "tile_005",
+      "title": "Nordic White",
+      "description": "Clean white tile designed for peaceful minimalist spaces.",
+      "image": "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=900",
+      "category": "ceramic",
+      "price": 35.99,
+      "currency": "USD",
+      "dimensions": "60x60 cm",
+      "material": "Ceramic",
+      "inStock": true,
+      "creator": "Nordic Studio",
+      "style": "Minimalist",
+      "tags": ["White", "Minimalist", "Scandinavian"]
+    },
+    {
+      "id": "tile_006",
+      "title": "Midnight Stone",
+      "description": "Deep charcoal stone texture for sophisticated interiors.",
+      "image": "https://images.unsplash.com/photo-1600607687644-c7171b42498f?w=900",
+      "category": "stone",
+      "price": 64.99,
+      "currency": "USD",
+      "dimensions": "80x80 cm",
+      "material": "Natural Stone",
+      "inStock": false,
+      "creator": "Stone Gallery",
+      "style": "Industrial",
+      "tags": ["Dark", "Stone", "Industrial"]
+    }
+  ]
+}
