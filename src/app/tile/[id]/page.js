@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 
 async function getTile(id) {
   try {
-    const response = await fetch(`http://localhost:5000/tiles/${id}`, {
+    const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/tiles/${id}`, {
       cache: "no-store",
     });
 
