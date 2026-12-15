@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -13,6 +14,7 @@ export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
+  const [googleLoading, setGoogleLoading] = useState(false);
 
   const handleLogin = async (e) => {
     e.preventDefault();
@@ -36,6 +38,25 @@ export default function LoginPage() {
       toast.error("Something went wrong. Please try again.");
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleGoogleLogin = async () => {
+    setGoogleLoading(true);
+
+    try {
+      const { error } = await authClient.signIn.social({
+        provider: "google",
+        callbackURL: "/",
+      });
+
+      if (error) {
+        toast.error(error.message || "Google login failed");
+        setGoogleLoading(false);
+      }
+    } catch (error) {
+      toast.error("Unable to sign in with Google.");
+      setGoogleLoading(false);
     }
   };
 
@@ -100,11 +121,27 @@ export default function LoginPage() {
 
           <button
             type="submit"
-            disabled={loading}
+            disabled={loading || googleLoading}
             className="w-full flex items-center justify-center gap-3 bg-[#292820] text-white py-4 text-sm hover:bg-[#8b7355] transition-colors disabled:opacity-60"
           >
             {loading ? "Signing In..." : "Sign In"}
             {!loading && <ArrowRight size={17} />}
+          </button>
+
+          <div className="flex items-center gap-4">
+            <div className="flex-1 h-px bg-[#e9e4da]" />
+            <span className="text-xs text-[#999184]">OR</span>
+            <div className="flex-1 h-px bg-[#e9e4da]" />
+          </div>
+
+          <button
+            type="button"
+            onClick={handleGoogleLogin}
+            disabled={googleLoading || loading}
+            className="w-full flex items-center justify-center gap-3 border border-[#e5dfd4] py-4 text-sm text-[#292820] hover:bg-[#faf9f6] transition-colors disabled:opacity-60"
+          >
+            <span className="font-bold text-lg">G</span>
+            {googleLoading ? "Connecting to Google..." : "Continue with Google"}
           </button>
 
           <p className="text-center text-sm text-[#777166]">
