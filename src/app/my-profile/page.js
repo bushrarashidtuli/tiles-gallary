@@ -19,6 +19,7 @@ export default function MyProfile() {
 
   const user = session?.user;
 
+  // Load existing profile information
   useEffect(() => {
     if (user) {
       setName(user.name || "");
@@ -26,6 +27,14 @@ export default function MyProfile() {
     }
   }, [user]);
 
+  // Redirect logged-out visitors to Login
+  useEffect(() => {
+    if (!isPending && !user) {
+      router.replace("/login");
+    }
+  }, [isPending, user, router]);
+
+  // Update profile information
   const handleUpdate = async (e) => {
     e.preventDefault();
     setMessage("");
@@ -58,33 +67,14 @@ export default function MyProfile() {
     }
   };
 
-  if (isPending) {
+  // Loading state
+  if (isPending || !user) {
     return (
       <div className="min-h-[70vh] flex items-center justify-center bg-[#faf9f6]">
-        <p className="text-[#8b7355]">Loading your profile...</p>
+        <p className="text-[#8b7355]">
+          {isPending ? "Loading your profile..." : "Redirecting to login..."}
+        </p>
       </div>
-    );
-  }
-
-  if (!user) {
-    return (
-      <main className="min-h-[70vh] flex items-center justify-center bg-[#faf9f6] px-6">
-        <div className="text-center max-w-md">
-          <User size={42} className="mx-auto mb-5 text-[#8b7355]" />
-          <h1 className="font-serif text-3xl text-[#292820] mb-3">
-            Your Personal Space
-          </h1>
-          <p className="text-[#777267] mb-7">
-            Please log in to view and manage your profile.
-          </p>
-          <Link
-            href="/login"
-            className="inline-block bg-[#292820] text-white px-8 py-3 text-sm hover:bg-[#8b7355] transition-colors"
-          >
-            Login to Continue
-          </Link>
-        </div>
-      </main>
     );
   }
 
@@ -189,6 +179,7 @@ export default function MyProfile() {
                     className="w-full p-4 outline-none bg-transparent text-sm text-[#999]"
                   />
                 </div>
+
                 <p className="text-xs text-[#a39a8b] mt-2">
                   Your registered email address cannot be changed here.
                 </p>

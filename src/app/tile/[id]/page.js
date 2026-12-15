@@ -1,12 +1,16 @@
-
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
+import { headers } from "next/headers";
+import { auth } from "@/lib/auth";
 
 async function getTile(id) {
   try {
-    const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/tiles/${id}`, {
-      cache: "no-store",
-    });
+    const response = await fetch(
+      `${process.env.NEXT_PUBLIC_API_URL}/tiles/${id}`,
+      {
+        cache: "no-store",
+      },
+    );
 
     if (!response.ok) {
       return null;
@@ -21,6 +25,13 @@ async function getTile(id) {
 
 export default async function TileDetails({ params }) {
   const { id } = await params;
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  });
+
+  if (!session) {
+    redirect("/login");
+  }
   const tile = await getTile(id);
 
   if (!tile) {
@@ -57,9 +68,7 @@ export default async function TileDetails({ params }) {
               {tile.title}
             </h1>
 
-            <p className="text-[#777166] leading-8 mt-6">
-              {tile.description}
-            </p>
+            <p className="text-[#777166] leading-8 mt-6">{tile.description}</p>
 
             <div className="border-y border-[#e5ded2] py-7 my-9 space-y-5">
               <div className="flex justify-between gap-4">
@@ -78,9 +87,7 @@ export default async function TileDetails({ params }) {
 
               <div className="flex justify-between gap-4">
                 <span className="text-sm text-[#8b8173]">Material</span>
-                <span className="text-sm text-[#292820]">
-                  {tile.material}
-                </span>
+                <span className="text-sm text-[#292820]">{tile.material}</span>
               </div>
 
               <div className="flex justify-between gap-4">
@@ -92,7 +99,9 @@ export default async function TileDetails({ params }) {
 
               <div className="flex justify-between gap-4">
                 <span className="text-sm text-[#8b8173]">Availability</span>
-                <span className={`text-sm ${tile.inStock ? "text-green-700" : "text-red-600"}`}>
+                <span
+                  className={`text-sm ${tile.inStock ? "text-green-700" : "text-red-600"}`}
+                >
                   {tile.inStock ? "In Stock" : "Out of Stock"}
                 </span>
               </div>
@@ -107,9 +116,7 @@ export default async function TileDetails({ params }) {
 
             {/* Tags */}
             <div className="mt-9">
-              <h3 className="text-sm font-medium text-[#292820] mb-4">
-                Tags
-              </h3>
+              <h3 className="text-sm font-medium text-[#292820] mb-4">Tags</h3>
 
               <div className="flex flex-wrap gap-3">
                 {(tile.tags || []).map((tag) => (
