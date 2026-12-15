@@ -3,16 +3,39 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { Menu, X, ArrowUpRight, LogOut } from "lucide-react";
+import { authClient } from "@/lib/auth-client";
 
 const navLinks = [
   { name: "Home", href: "/" },
   { name: "All Tiles", href: "/all-tiles" },
-  { name: "My Profile", href: "/my-profile" },
 ];
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
+
+  const router = useRouter();
+  const { data: session, isPending } = authClient.useSession();
+
+  const isLoggedIn = !!session?.user;
+
+  const handleLogout = async () => {
+    try {
+      setLoggingOut(true);
+
+      await authClient.signOut();
+
+      setMenuOpen(false);
+      router.push("/");
+      router.refresh();
+    } catch (error) {
+      console.error("Logout failed:", error);
+    } finally {
+      setLoggingOut(false);
+    }
+  };
 
   return (
     <header className="sticky top-0 z-50 bg-[#faf9f6]/95 backdrop-blur-md border-b border-[#e9e4da]">
@@ -45,17 +68,39 @@ export default function Navbar() {
               {link.name}
             </Link>
           ))}
+
+          {isLoggedIn && (
+            <Link
+              href="/my-profile"
+              className="text-sm font-medium text-[#625e54] hover:text-[#a17c52] transition-colors"
+            >
+              My Profile
+            </Link>
+          )}
         </div>
 
-        {/* Desktop Login */}
-        <div className="hidden md:block">
-          <Link
-            href="/login"
-            className="flex items-center gap-2 bg-[#292820] text-white px-6 py-3 text-sm hover:bg-[#8b7355] transition-colors"
-          >
-            Login
-            <ArrowUpRight size={16} />
-          </Link>
+        {/* Desktop Authentication */}
+        <div className="hidden md:flex items-center gap-4">
+          {!isPending && (
+            isLoggedIn ? (
+              <button
+                onClick={handleLogout}
+                disabled={loggingOut}
+                className="flex items-center gap-2 bg-[#292820] text-white px-6 py-3 text-sm hover:bg-[#8b7355] transition-colors disabled:opacity-60"
+              >
+                {loggingOut ? "Logging out..." : "Logout"}
+                <LogOut size={16} />
+              </button>
+            ) : (
+              <Link
+                href="/login"
+                className="flex items-center gap-2 bg-[#292820] text-white px-6 py-3 text-sm hover:bg-[#8b7355] transition-colors"
+              >
+                Login
+                <ArrowUpRight size={16} />
+              </Link>
+            )
+          )}
         </div>
 
         {/* Mobile Menu Button */}
@@ -83,13 +128,36 @@ export default function Navbar() {
             </Link>
           ))}
 
-          <Link
-            href="/login"
-            onClick={() => setMenuOpen(false)}
-            className="flex items-center justify-center gap-2 bg-[#292820] text-white px-5 py-3 text-sm"
-          >
-            Login <ArrowUpRight size={16} />
-          </Link>
+          {isLoggedIn && (
+            <Link
+              href="/my-profile"
+              onClick={() => setMenuOpen(false)}
+              className="block text-sm font-medium text-[#625e54] hover:text-[#a17c52]"
+            >
+              My Profile
+            </Link>
+          )}
+
+          {!isPending && (
+            isLoggedIn ? (
+              <button
+                onClick={handleLogout}
+                disabled={loggingOut}
+                className="w-full flex items-center justify-center gap-2 bg-[#292820] text-white px-5 py-3 text-sm disabled:opacity-60"
+              >
+                {loggingOut ? "Logging out..." : "Logout"}
+                <LogOut size={16} />
+              </button>
+            ) : (
+              <Link
+                href="/login"
+                onClick={() => setMenuOpen(false)}
+                className="flex items-center justify-center gap-2 bg-[#292820] text-white px-5 py-3 text-sm"
+              >
+                Login <ArrowUpRight size={16} />
+              </Link>
+            )
+          )}
         </div>
       )}
     </header>
