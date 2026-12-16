@@ -1,4 +1,6 @@
 
+import FeaturedTilesCarousel from "../components/FeaturedTilesCarousel";
+
 async function getTiles() {
   try {
     const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/tiles`, {
@@ -140,39 +142,7 @@ export default async function Home() {
           </div>
 
           {featuredTiles.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7">
-              {featuredTiles.map((tile) => (
-                <article key={tile.id} className="group">
-                  <a href={`/tile/${tile.id}`}>
-                    <div className="overflow-hidden bg-[#eee9df]">
-                      <img
-                        src={tile.image}
-                        alt={tile.title}
-                        className="w-full h-[280px] object-cover group-hover:scale-105 transition-transform duration-500"
-                      />
-                    </div>
-
-                    <div className="flex justify-between items-start gap-3 mt-5">
-                      <div>
-                        <h3 className="text-xl font-serif text-[#292820]">
-                          {tile.title}
-                        </h3>
-
-                        <p className="text-sm text-[#8b8173] mt-2">
-                          {tile.material} · {tile.style}
-                        </p>
-                      </div>
-
-                      <span className="text-[#8b7355] text-lg">↗</span>
-                    </div>
-
-                    <p className="text-sm text-[#8b7355] mt-4">
-                      View Details
-                    </p>
-                  </a>
-                </article>
-              ))}
-            </div>
+            <FeaturedTilesCarousel tiles={featuredTiles} />
           ) : (
             <p className="text-[#777166] py-10">
               No tiles available right now. Please make sure JSON Server is running.
