@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Tiles Gallery
 
-## Getting Started
+A modern, responsive tile gallery website where users can discover beautiful tile designs, explore collections, view tile details, and manage their profiles.
 
-First, run the development server:
+**Live Website:** https://tiles-gallary-tawny.vercel.app/
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Features
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- **Home Page:** Elegant hero banner, animated marquee, and featured tile collections.
+- **Featured Carousel:** Responsive SwiperJS carousel for showcasing selected tiles.
+- **All Tiles:** Browse the available tile collection.
+- **Search:** Find tiles by title.
+- **Tile Details:** View tile images, descriptions, materials, styles, and other information.
+- **Authentication:** Register and log in using email/password or Google.
+- **User Profile:** View and update profile information.
+- **Private Routes:** Restrict access to protected pages.
+- **Responsive Design:** Optimized for desktop, tablet, and mobile devices.
+- **Notifications:** User-friendly feedback for important actions.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Technologies Used
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Next.js (App Router)
+- React
+- Tailwind CSS
+- DaisyUI
+- Better Auth
+- MongoDB Atlas
+- JSON Server
+- SwiperJS
+- Lucide React
+- React Hot Toast
 
-## Learn More
+## Deployment
 
-To learn more about Next.js, take a look at the following resources:
+The application is deployed using Vercel.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+**Live URL:** https://tiles-gallary-tawny.vercel.app/
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## GitHub Repository
 
-## Deploy on Vercel
+https://github.com/bushrarashidtuli/tiles-gallary
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Developed as part of the Tiles Gallery assignment.
