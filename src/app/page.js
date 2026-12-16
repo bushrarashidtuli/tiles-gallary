@@ -1,4 +1,3 @@
-
 import FeaturedTilesCarousel from "../components/FeaturedTilesCarousel";
 
 async function getTiles() {
@@ -39,9 +38,9 @@ export default async function Home() {
             </h1>
 
             <p className="text-[#777166] text-base md:text-lg leading-8 max-w-lg mt-7">
-              Explore our curated collection of beautiful tiles.
-              Find the perfect textures, colors, and designs to
-              bring your dream spaces to life.
+              Explore our curated collection of beautiful tiles. Find the
+              perfect textures, colors, and designs to bring your dream spaces
+              to life.
             </p>
 
             <div className="flex flex-wrap gap-4 mt-9">
@@ -108,8 +107,9 @@ export default async function Home() {
         <div className="marquee-track flex w-max gap-12 whitespace-nowrap">
           {Array.from({ length: 4 }).map((_, index) => (
             <span key={index} className="text-sm tracking-[0.2em]">
-              NEW ARRIVALS ✦ WEEKLY FEATURE ✦ DESIGN YOUR DREAM SPACE ✦
-              JOIN OUR COMMUNITY ✦
+              NEW ARRIVALS: {tiles[0]?.title || "Beautiful Tile Designs"}✦
+              WEEKLY FEATURE: MODERN GEOMETRIC PATTERNS ✦ JOIN OUR COMMUNITY ✦
+              DESIGN YOUR DREAM SPACE ✦
             </span>
           ))}
         </div>
@@ -145,7 +145,8 @@ export default async function Home() {
             <FeaturedTilesCarousel tiles={featuredTiles} />
           ) : (
             <p className="text-[#777166] py-10">
-              No tiles available right now. Please make sure JSON Server is running.
+              No tiles available right now. Please make sure JSON Server is
+              running.
             </p>
           )}
         </div>
